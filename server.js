@@ -1,16 +1,19 @@
 import express from 'express'
-import bodyParser from 'body-parser'
 import apiRoutes from './routes/api.js'
 import guiRoutes from './routes/gui.js'
+import { buildIndex } from './services/indexService.js'
 import path from 'path'
 
 const app = express()
 const PORT = 8080
 
 // Middleware
-app.use(bodyParser.json())
-app.use(bodyParser.urlencoded({ extended: true }))
-app.use(express.static(path.join(process.cwd(), 'public'))) // för statiska filer (JS, CSS)
+app.use(express.json()) // ersätter body-parser
+app.use(express.urlencoded({ extended: true })) // ersätter body-parser
+app.use(express.static(path.join(process.cwd(), 'public'))) // statiska filer (JS, CSS)
+
+// Bygg index vid start
+buildIndex('wikipedia/Words')
 
 // Routers
 app.use('/api', apiRoutes)
