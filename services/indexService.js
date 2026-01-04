@@ -23,7 +23,6 @@ export function buildIndex(basePath) {
       const pageName = `${category}/${path.parse(file).name}`
       const content = fs.readFileSync(path.join(basePath, category, file), "utf-8")
 
-      // Dela innehållet i ord och räkna frekvens
       const words = content.toLowerCase().match(/\b\w+\b/g)
       if (!words) continue
 
@@ -32,7 +31,6 @@ export function buildIndex(basePath) {
         freqMap[word] = (freqMap[word] || 0) + 1
       }
 
-      // Lägg in i index
       for (const [word, freq] of Object.entries(freqMap)) {
         const id = getIdForWord(word)
         if (!index.has(id)) index.set(id, [])
