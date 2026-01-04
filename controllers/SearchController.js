@@ -1,6 +1,13 @@
 import { wordToId, index } from "../services/indexService.js"
 
 export class SearchController {
+
+  /**
+   * Handles a search query and returns the top 5 results with normalized scores.
+   *
+   * @param {object} req - Express request object.
+   * @param {object} res - Express response object.
+   */
   searchWord(req, res) {
     const word = req.query.q
     if (!word) return res.status(400).json({ error: "Query missing" })
